@@ -1,0 +1,33 @@
+{
+  "info": {
+    "name": "Crew Bella Backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Submit Application",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"+919876543210\",\n  \"skills\": \"Flutter, Firebase\",\n  \"resumeUrl\": \"\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/apply", "host": ["{{baseUrl}}"], "path": ["api","apply"] }
+      }
+    },
+    {
+      "name": "List Applications",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/applications", "host": ["{{baseUrl}}"], "path": ["api","applications"] } }
+    },
+    {
+      "name": "Run Cron (Manual)",
+      "request": { "method": "POST", "url": { "raw": "{{baseUrl}}/api/cron/run", "host": ["{{baseUrl}}"], "path": ["api","cron","run"] } }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" }
+  ]
+}
